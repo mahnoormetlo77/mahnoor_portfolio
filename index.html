@@ -1,189 +1,727 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The personal portfolio of Mahnoor Ali, a second-year student with a passion for fashion design.">
-  <title>Mahnoor Ali | Fashion Design Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #282326;
-      --muted: #746a70;
-      --rose: #b66e7b;
-      --rose-dark: #8f4f5d;
-      --blush: #f7edef;
-      --cream: #fffaf7;
-      --line: #eadde0;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; color: var(--ink); background: var(--cream);
-      font-family: "DM Sans", sans-serif; line-height: 1.7;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1100px, calc(100% - 44px)); margin: auto; }
-    header {
-      position: sticky; top: 0; z-index: 10; background: rgba(255,250,247,.92);
-      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
-    }
-    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { font-family: "Playfair Display", serif; font-size: 1.35rem; font-weight: 700; letter-spacing: .02em; }
-    .brand span { color: var(--rose); }
-    .navlinks { display: flex; gap: 28px; color: var(--muted); font-size: .92rem; }
-    .navlinks a:hover { color: var(--rose-dark); }
-    .hero { padding: 88px 0 96px; background: radial-gradient(circle at 85% 20%, #f3dfe3 0, transparent 30%), var(--blush); }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 60px; }
-    .eyebrow { color: var(--rose-dark); text-transform: uppercase; letter-spacing: .19em; font-size: .75rem; font-weight: 700; }
-    h1, h2, h3 { font-family: "Playfair Display", serif; line-height: 1.15; }
-    h1 { font-size: clamp(3.3rem, 7vw, 5.8rem); margin: 16px 0 20px; letter-spacing: -.04em; }
-    h1 span { color: var(--rose); }
-    .intro { color: #61575d; font-size: 1.12rem; max-width: 560px; }
-    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
-    .btn { display: inline-block; padding: 13px 22px; border-radius: 4px; font-weight: 700; font-size: .9rem; transition: .2s; }
-    .primary { background: var(--rose-dark); color: white; }
-    .primary:hover { background: #713b48; transform: translateY(-2px); }
-    .secondary { border: 1px solid #c99ba4; color: var(--rose-dark); }
-    .secondary:hover { background: white; }
-    .portrait {
-      min-height: 420px; border: 1px solid #e5cdd2; background: linear-gradient(145deg, #e9cbd1, #f8e9e9 55%, #d9b0b9);
-      display: grid; place-items: center; position: relative; overflow: hidden;
-    }
-    .portrait::before, .portrait::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; }
-    .portrait::before { width: 310px; height: 310px; }
-    .portrait::after { width: 245px; height: 245px; }
-    .portrait-mark { z-index: 1; text-align: center; color: #794b55; }
-    .portrait-mark strong { display: block; font: 600 6rem/1 "Playfair Display", serif; }
-    .portrait-mark small { letter-spacing: .2em; text-transform: uppercase; font-size: .7rem; }
-    section { padding: 86px 0; }
-    .section-head { max-width: 650px; margin-bottom: 38px; }
-    h2 { font-size: clamp(2.2rem, 4vw, 3.2rem); margin: 10px 0 14px; }
-    .section-head p, .about-copy { color: var(--muted); }
-    .about-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 70px; align-items: start; }
-    .quote { background: var(--blush); padding: 30px; border-left: 3px solid var(--rose); font: 500 1.45rem/1.45 "Playfair Display", serif; }
-    .about-copy p { margin-top: 0; }
-    .skills { background: #fff; }
-    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .skill { padding: 28px; border: 1px solid var(--line); background: var(--cream); min-height: 170px; }
-    .skill-number { color: var(--rose); font-size: .78rem; font-weight: 700; letter-spacing: .15em; }
-    .skill h3 { font-size: 1.35rem; margin: 12px 0 8px; }
-    .skill p { color: var(--muted); font-size: .92rem; margin: 0; }
-    .goals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-    .goals-panel { background: var(--blush); padding: 34px; }
-    .goals-panel ul { padding-left: 20px; color: var(--muted); }
-    .goals-panel li { margin: 10px 0; }
-    .contact { background: #30272b; color: white; text-align: center; }
-    .contact .eyebrow { color: #e3aeb8; }
-    .contact p { color: #d8cbd0; max-width: 570px; margin: 0 auto 25px; }
-    .contact .secondary { border-color: #b98b95; color: white; }
-    footer { padding: 22px; text-align: center; color: var(--muted); font-size: .82rem; }
-    @media (max-width: 760px) {
-      .navlinks { gap: 13px; font-size: .8rem; }
-      .hero { padding: 62px 0; }
-      .hero-grid, .about-grid, .goals-grid { grid-template-columns: 1fr; gap: 34px; }
-      .portrait { min-height: 300px; }
-      .skill-grid { grid-template-columns: 1fr; }
-      section { padding: 65px 0; }
-    }
-    @media (max-width: 440px) {
-      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
-      .navlinks { flex-wrap: wrap; }
-      .wrap { width: min(100% - 30px, 1100px); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The personal portfolio of Mahnoor Ali, a second-year student with a passion for fashion design.">
+<title>Mahnoor Ali | Fashion Design Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #282326;
+  --muted: #746a70;
+  --rose: #b66e7b;
+  --rose-dark: #8f4f5d;
+  --blush: #f7edef;
+  --cream: #fffaf7;
+  --line: #eadde0;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(1100px, calc(100% - 44px));
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,250,247,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-family: "Playfair Display", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.brand span { color: var(--rose); }
+
+.navlinks {
+  display: flex;
+  gap: 28px;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.navlinks a:hover { color: var(--rose-dark); }
+
+.hero {
+  padding: 88px 0 96px;
+  background: radial-gradient(circle at 85% 20%, #f3dfe3 0, transparent 30%), var(--blush);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.eyebrow {
+  color: var(--rose-dark);
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(3.3rem, 7vw, 5.8rem);
+  margin: 16px 0 20px;
+  letter-spacing: -.04em;
+}
+
+h1 span { color: var(--rose); }
+
+.intro {
+  color: #61575d;
+  font-size: 1.12rem;
+  max-width: 560px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: .9rem;
+  transition: .2s;
+}
+
+.primary {
+  background: var(--rose-dark);
+  color: white;
+}
+
+.primary:hover {
+  background: #713b48;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  border: 1px solid #c99ba4;
+  color: var(--rose-dark);
+}
+
+.secondary:hover { background: white; }
+
+.portrait {
+  min-height: 420px;
+  border: 1px solid #e5cdd2;
+  background: linear-gradient(145deg, #e9cbd1, #f8e9e9 55%, #d9b0b9);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait::before,
+.portrait::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 50%;
+}
+
+.portrait::before {
+  width: 310px;
+  height: 310px;
+}
+
+.portrait::after {
+  width: 245px;
+  height: 245px;
+}
+
+.portrait-mark {
+  z-index: 1;
+  text-align: center;
+  color: #794b55;
+}
+
+.portrait-mark strong {
+  display: block;
+  font: 600 6rem/1 "Playfair Display", serif;
+}
+
+.portrait-mark small {
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-size: .7rem;
+}
+
+section { padding: 86px 0; }
+
+.section-head {
+  max-width: 650px;
+  margin-bottom: 38px;
+}
+
+h2 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  margin: 10px 0 14px;
+}
+
+.section-head p,
+.about-copy {
+  color: var(--muted);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.quote {
+  background: var(--blush);
+  padding: 30px;
+  border-left: 3px solid var(--rose);
+  font: 500 1.45rem/1.45 "Playfair Display", serif;
+}
+
+.about-copy p { margin-top: 0; }
+
+/* Interactive stacked cards */
+
+.profile-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.stack-card {
+  position: relative;
+  min-height: 245px;
+  padding: 13px 13px 22px 22px;
+}
+
+.stack-card::before,
+.stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 14px 4px 4px 14px;
+  border: 1px solid #e5cdd2;
+  background: #f2dfe3;
+  border-radius: 12px;
+  transform: rotate(4deg);
+  transition: transform .35s ease;
+}
+
+.stack-card::after {
+  inset: 7px 9px 9px 7px;
+  background: #fff3f3;
+  transform: rotate(-3deg);
+}
+
+.stack-card.is-open::before {
+  transform: translate(8px, 5px) rotate(8deg);
+}
+
+.stack-card.is-open::after {
+  transform: translate(-5px, 3px) rotate(-7deg);
+}
+
+.stack-back {
+  position: absolute;
+  z-index: 1;
+  inset: 24px 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 25px;
+  border: 1px solid #d8b7bf;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #f1dce1, #fff5f2);
+  box-shadow: 0 12px 28px rgba(70, 38, 48, .10);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+
+.stack-back strong {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--rose-dark);
+  font: 600 1.4rem/1.2 "Playfair Display", serif;
+}
+
+.stack-back p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.stack-card button {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 210px;
+  padding: 25px;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #fff, #fff7f5);
+  box-shadow: 0 12px 28px rgba(70, 38, 48, .10);
+  font: inherit;
+  transition: transform .35s ease, background .35s ease;
+}
+
+.stack-card button:hover {
+  transform: translateY(-3px);
+}
+
+.stack-card.is-open button {
+  transform: translate(-17px, -13px) rotate(-4deg);
+  background: linear-gradient(145deg, #f8e8eb, #fffaf7);
+}
+
+.stack-card.is-open .stack-back {
+  opacity: 1;
+}
+
+.stack-card .card-kicker {
+  color: var(--rose-dark);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.stack-card h3 {
+  margin: 13px 0 8px;
+  font-size: 1.55rem;
+}
+
+.stack-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.stack-card .card-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--rose-dark);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.stack-card .card-hint span {
+  display: inline-grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: var(--blush);
+  font-size: 1rem;
+}
+
+/* Skills card */
+
+.skills { background: #fff; }
+
+.skills .stack-card {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.skills .section-head { margin-bottom: 28px; }
+
+/* Goals */
+
+.goals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.goals-panel {
+  background: var(--blush);
+  padding: 34px;
+}
+
+.goals-panel ul {
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.goals-panel li { margin: 10px 0; }
+
+/* Contact */
+
+.contact {
+  background: #30272b;
+  color: white;
+  text-align: center;
+}
+
+.contact .eyebrow { color: #e3aeb8; }
+
+.contact p {
+  color: #d8cbd0;
+  max-width: 570px;
+  margin: 0 auto 25px;
+}
+
+.contact .secondary {
+  border-color: #b98b95;
+  color: white;
+}
+
+footer {
+  padding: 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 760px) {
+  .navlinks {
+    gap: 13px;
+    font-size: .8rem;
+  }
+
+  .hero { padding: 62px 0; }
+
+  .hero-grid,
+  .about-grid,
+  .goals-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .portrait { min-height: 300px; }
+
+  .profile-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stack-card { min-height: 225px; }
+
+  .stack-card button { min-height: 195px; }
+
+  section { padding: 65px 0; }
+}
+
+@media (max-width: 440px) {
+  nav {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  .navlinks { flex-wrap: wrap; }
+
+  .wrap { width: min(100% - 30px, 1100px); }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="#home">Mahnoor<span>.</span></a>
-      <div class="navlinks">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#goals">My Goals</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">Student · Aspiring Fashion Designer</div>
-          <h1>Hello, I'm<br><span>Mahnoor Ali.</span></h1>
-          <p class="intro">A second-year student with a passion for fashion design, creativity, and bringing fresh ideas to life through style.</p>
-          <div class="actions">
-            <a class="btn primary" href="#about">Discover My Story</a>
-            <a class="btn secondary" href="#contact">Get in Touch</a>
+<header>
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="#home">Mahnoor<span>.</span></a>
+
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#goals">My Goals</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Home -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+
+      <div>
+        <div class="eyebrow">Student · Aspiring Fashion Designer</div>
+
+        <h1>Hello, I'm<br><span>Mahnoor Ali.</span></h1>
+
+        <p class="intro">
+          A second-year student with a passion for fashion design,
+          creativity, and bringing fresh ideas to life through style.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="#about">Discover My Story</a>
+          <a class="btn secondary" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="portrait" role="img" aria-label="Decorative initials">
+        <div class="portrait-mark">
+          <strong>MA</strong>
+          <small>Style · Creativity · Vision</small>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About and Interactive Cards -->
+  <section id="about">
+    <div class="wrap about-grid">
+
+      <div>
+        <div class="eyebrow">A little about me</div>
+        <h2>Learning today.<br>Creating tomorrow.</h2>
+
+        <div class="quote">
+          “Fashion is a way to express ideas, personality,
+          and creativity without saying a word.”
+        </div>
+      </div>
+
+      <div class="profile-card-grid">
+
+        <!-- Professional Card -->
+        <article class="stack-card" data-stack-card>
+
+          <div class="stack-back">
+            <strong>Growing as a Fashion Professional</strong>
+            <p>
+              My name is Mahnoor Ali. I enjoy exploring how colours,
+              fabrics, shapes and details come together.
+              I am developing my knowledge step by step, with the goal
+              of creating designs that reflect creativity,
+              individuality and elegance.
+            </p>
           </div>
-        </div>
-        <div class="portrait" role="img" aria-label="Decorative initials placeholder for a personal portrait">
-          <div class="portrait-mark"><strong>MA</strong><small>Style · Creativity · Vision</small></div>
-        </div>
-      </div>
-    </section>
 
-    <section id="about">
-      <div class="wrap about-grid">
-        <div>
-          <div class="eyebrow">A little about me</div>
-          <h2>Learning today.<br>Creating tomorrow.</h2>
-          <div class="quote">“Fashion is a way to express ideas, personality, and creativity without saying a word.”</div>
-        </div>
-        <div class="about-copy">
-          <p>My name is <strong>Mahnoor Ali</strong>, and I am currently a second-year student. I have a strong interest in fashion design and enjoy exploring how colours, fabrics, shapes, and details can come together to create something unique.</p>
-          <p>I am at the beginning of my creative journey, building my knowledge and developing my skills step by step. I believe in staying curious, learning from new experiences, and turning inspiration into meaningful designs.</p>
-          <p>My goal is to grow into a confident fashion professional and create designs that reflect creativity, individuality, and elegance.</p>
-        </div>
-      </div>
-    </section>
+          <button type="button" aria-expanded="false">
+            <span class="card-kicker">01 / Professional</span>
 
-    <section class="skills" id="skills">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">What inspires me</div>
-          <h2>My creative interests</h2>
-          <p>Fashion design is my main area of interest. These are creative areas I am excited to explore and develop as I continue learning.</p>
-        </div>
-        <div class="skill-grid">
-          <article class="skill"><div class="skill-number">01 / DESIGN</div><h3>Fashion Design</h3><p>Exploring clothing ideas, silhouettes, and personal style.</p></article>
-          <article class="skill"><div class="skill-number">02 / INSPIRATION</div><h3>Creative Ideas</h3><p>Finding inspiration in colours, culture, art, and everyday life.</p></article>
-          <article class="skill"><div class="skill-number">03 / GROWTH</div><h3>Continuous Learning</h3><p>Developing my knowledge and creative abilities through practice.</p></article>
-        </div>
-      </div>
-    </section>
+            <span>
+              <h3>My Creative Profile</h3>
+              <p>A growing interest in fashion, style and thoughtful design.</p>
+            </span>
 
-    <section id="goals">
-      <div class="wrap goals-grid">
-        <div>
-          <div class="eyebrow">Looking ahead</div>
-          <h2>My vision for the future</h2>
-          <p class="about-copy">I want to keep learning, experiment with new ideas, and build a portfolio that represents my creative point of view. Every project is an opportunity to improve and discover something new.</p>
-        </div>
-        <div class="goals-panel">
-          <h3>What I'm working towards</h3>
-          <ul>
-            <li>Strengthening my fashion design knowledge.</li>
-            <li>Practising creative concepts and design development.</li>
-            <li>Building a collection of my work and ideas.</li>
-            <li>Growing into a skilled and confident fashion designer.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+            <span class="card-hint">
+              <span aria-hidden="true">＋</span>
+              Tap to reveal the next card
+            </span>
+          </button>
 
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div class="eyebrow">Let's connect</div>
-        <h2>Thank you for visiting!</h2>
-        <p>I am always happy to connect with people who appreciate creativity, fashion, and new ideas. Add your preferred email or social profile here so visitors can reach you.</p>
-        <a class="btn secondary" href="mailto:your-email@example.com" onclick="this.href='mailto:your-email@example.com'">Add your email address</a>
+        </article>
+
+        <!-- Academic Card -->
+        <article class="stack-card" data-stack-card>
+
+          <div class="stack-back">
+            <strong>Second-Year Student</strong>
+            <p>
+              I am currently a second-year student,
+              building my knowledge and learning through new experiences.
+            </p>
+          </div>
+
+          <button type="button" aria-expanded="false">
+            <span class="card-kicker">02 / Academic</span>
+
+            <span>
+              <h3>My Education</h3>
+              <p>Learning, exploring and building knowledge step by step.</p>
+            </span>
+
+            <span class="card-hint">
+              <span aria-hidden="true">＋</span>
+              Tap to reveal the next card
+            </span>
+          </button>
+
+        </article>
+
       </div>
-    </section>
-  </main>
-  <footer>© 2026 Mahnoor Ali · Personal Portfolio</footer>
+    </div>
+  </section>
+
+  <!-- Skills Card -->
+  <section class="skills" id="skills">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div class="eyebrow">What inspires me</div>
+        <h2>My creative interests</h2>
+
+        <p>
+          Fashion design is my main area of interest.
+          These are creative areas I am excited to explore
+          and develop as I continue learning.
+        </p>
+      </div>
+
+      <article class="stack-card" data-stack-card>
+
+        <div class="stack-back">
+          <strong>Explore My Creative Interests</strong>
+          <p>
+            Fashion Design: exploring clothing ideas, silhouettes and personal style.
+            Creative Ideas: finding inspiration in colours, culture, art and everyday life.
+            Continuous Learning: developing knowledge and creative abilities through practice.
+          </p>
+        </div>
+
+        <button type="button" aria-expanded="false">
+          <span class="card-kicker">01 / My Skills</span>
+
+          <span>
+            <h3>Creative Skills & Interests</h3>
+            <p>Fashion design, creative ideas and continuous learning.</p>
+          </span>
+
+          <span class="card-hint">
+            <span aria-hidden="true">＋</span>
+            Tap to reveal the next card
+          </span>
+        </button>
+
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Goals -->
+  <section id="goals">
+    <div class="wrap goals-grid">
+
+      <div>
+        <div class="eyebrow">Looking ahead</div>
+        <h2>My vision for the future</h2>
+
+        <p class="about-copy">
+          I want to keep learning, experiment with new ideas,
+          and build a portfolio that represents my creative point of view.
+          Every project is an opportunity to improve and discover something new.
+        </p>
+      </div>
+
+      <div class="goals-panel">
+        <h3>What I'm working towards</h3>
+
+        <ul>
+          <li>Strengthening my fashion design knowledge.</li>
+          <li>Practising creative concepts and design development.</li>
+          <li>Building a collection of my work and ideas.</li>
+          <li>Growing into a skilled and confident fashion designer.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+
+      <div class="eyebrow">Let's connect</div>
+      <h2>Thank you for visiting!</h2>
+
+      <p>
+        I am always happy to connect with people who appreciate
+        creativity, fashion, and new ideas.
+        Add your preferred email or social profile here
+        so visitors can reach you.
+      </p>
+
+      <a class="btn secondary" href="mailto:your-email@example.com">
+        Add your email address
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- Interactive Card Script -->
+<script>
+document.querySelectorAll('[data-stack-card] button').forEach((button) => {
+
+  button.addEventListener('click', () => {
+
+    const card = button.closest('[data-stack-card]');
+
+    const isOpen = card.classList.toggle('is-open');
+
+    button.setAttribute('aria-expanded', String(isOpen));
+
+    const hint = button.querySelector('.card-hint');
+
+    hint.innerHTML = isOpen
+      ? '<span aria-hidden="true">−</span> Tap again to bring the first card forward'
+      : '<span aria-hidden="true">＋</span> Tap to reveal the card behind';
+
+  });
+
+});
+</script>
+
+<footer>
+  © 2026 Mahnoor Ali · Personal Portfolio
+</footer>
+
 </body>
 </html>

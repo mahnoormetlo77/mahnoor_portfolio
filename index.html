@@ -229,7 +229,7 @@ h2 {
 
 .about-copy p { margin-top: 0; }
 
-/* Interactive stacked cards */
+/* Smooth single-card flip interaction */
 
 .profile-card-grid {
   display: grid;
@@ -237,102 +237,63 @@ h2 {
   gap: 22px;
 }
 
-.stack-card {
+.flip-card {
+  min-height: 280px;
+  perspective: 1200px;
+  outline: none;
+}
+
+.flip-card-inner {
   position: relative;
-  min-height: 245px;
-  padding: 13px 13px 22px 22px;
+  width: 100%;
+  min-height: 280px;
+  transform-style: preserve-3d;
+  transition: transform .85s cubic-bezier(.2,.75,.25,1);
 }
 
-.stack-card::before,
-.stack-card::after {
-  content: "";
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
   position: absolute;
-  inset: 14px 4px 4px 14px;
-  border: 1px solid #e5cdd2;
-  background: #f2dfe3;
-  border-radius: 12px;
-  transform: rotate(4deg);
-  transition: transform .35s ease;
-}
-
-.stack-card::after {
-  inset: 7px 9px 9px 7px;
-  background: #fff3f3;
-  transform: rotate(-3deg);
-}
-
-.stack-card.is-open::before {
-  transform: translate(8px, 5px) rotate(8deg);
-}
-
-.stack-card.is-open::after {
-  transform: translate(-5px, 3px) rotate(-7deg);
-}
-
-.stack-back {
-  position: absolute;
-  z-index: 1;
-  inset: 24px 0 0 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 25px;
-  border: 1px solid #d8b7bf;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #f1dce1, #fff5f2);
-  box-shadow: 0 12px 28px rgba(70, 38, 48, .10);
-  opacity: 0;
-  transition: opacity .3s ease;
-  pointer-events: none;
-}
-
-.stack-back strong {
-  display: block;
-  margin-bottom: 9px;
-  color: var(--rose-dark);
-  font: 600 1.4rem/1.2 "Playfair Display", serif;
-}
-
-.stack-back p {
-  margin: 0;
-  color: var(--muted);
-  font-size: .92rem;
-}
-
-.stack-card button {
-  position: relative;
-  z-index: 2;
+  inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 100%;
-  min-height: 210px;
-  padding: 25px;
-  text-align: left;
-  color: var(--ink);
-  cursor: pointer;
+  min-height: 280px;
+  padding: 28px;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: linear-gradient(145deg, #fff, #fff7f5);
-  box-shadow: 0 12px 28px rgba(70, 38, 48, .10);
-  font: inherit;
-  transition: transform .35s ease, background .35s ease;
+  border-radius: 14px;
+  box-shadow: 0 14px 35px rgba(70,38,48,.10);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
 }
 
-.stack-card button:hover {
-  transform: translateY(-3px);
+.flip-front {
+  background: linear-gradient(145deg,#fff,#fff1f3);
 }
 
-.stack-card.is-open button {
-  transform: translate(-17px, -13px) rotate(-4deg);
-  background: linear-gradient(145deg, #f8e8eb, #fffaf7);
+.flip-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg,#f3dfe4,#fffaf7);
+  border-color: #d9b7bf;
 }
 
-.stack-card.is-open .stack-back {
-  opacity: 1;
+.flip-face::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  right: -85px;
+  bottom: -95px;
+  border: 1px solid rgba(182,110,123,.22);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.stack-card .card-kicker {
+.flip-label {
   color: var(--rose-dark);
   font-size: .72rem;
   font-weight: 700;
@@ -340,47 +301,58 @@ h2 {
   text-transform: uppercase;
 }
 
-.stack-card h3 {
-  margin: 13px 0 8px;
-  font-size: 1.55rem;
+.flip-face h3 {
+  margin: 13px 0 9px;
+  font-size: 1.65rem;
 }
 
-.stack-card p {
+.flip-face p {
   margin: 0;
   color: var(--muted);
-  font-size: .94rem;
+  font-size: .96rem;
 }
 
-.stack-card .card-hint {
-  display: flex;
+.flip-action {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 20px;
+  gap: 9px;
+  align-self: flex-start;
+  margin-top: 22px;
+  padding: 10px 15px;
   color: var(--rose-dark);
-  font-size: .8rem;
-  font-weight: 700;
+  background: rgba(255,255,255,.72);
+  border: 1px solid #e6cbd1;
+  border-radius: 999px;
+  font: 700 .82rem "DM Sans",sans-serif;
+  cursor: pointer;
+  transition: background .25s ease, transform .25s ease;
 }
 
-.stack-card .card-hint span {
-  display: inline-grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
-  border-radius: 50%;
-  background: var(--blush);
-  font-size: 1rem;
+.flip-action:hover {
+  background: white;
+  transform: translateY(-2px);
 }
 
-/* Skills card */
+.flip-action:focus-visible {
+  outline: 3px solid rgba(182,110,123,.35);
+  outline-offset: 3px;
+}
 
 .skills { background: #fff; }
 
-.skills .stack-card {
+.skills .flip-card {
   max-width: 540px;
   margin: 0 auto;
 }
 
 .skills .section-head { margin-bottom: 28px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner,
+  .flip-action {
+    transition: none;
+  }
+}
 
 /* Goals */
 
@@ -454,9 +426,11 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .stack-card { min-height: 225px; }
-
-  .stack-card button { min-height: 195px; }
+  .flip-card,
+  .flip-card-inner,
+  .flip-face {
+    min-height: 270px;
+  }
 
   section { padding: 65px 0; }
 }
@@ -538,61 +512,79 @@ footer {
 
       <div class="profile-card-grid">
 
-        <!-- Professional Card -->
-        <article class="stack-card" data-stack-card>
+        <!-- Professional flip card -->
+        <article class="flip-card" data-flip-card>
+          <div class="flip-card-inner">
 
-          <div class="stack-back">
-            <strong>Growing as a Fashion Professional</strong>
-            <p>
-              My name is Mahnoor Ali. I enjoy exploring how colours,
-              fabrics, shapes and details come together.
-              I am developing my knowledge step by step, with the goal
-              of creating designs that reflect creativity,
-              individuality and elegance.
-            </p>
+            <div class="flip-face flip-front">
+              <span class="flip-label">01 / Professional</span>
+
+              <div>
+                <h3>My Creative Profile</h3>
+                <p>A growing interest in fashion, style and thoughtful design.</p>
+              </div>
+
+              <button class="flip-action" type="button" data-flip-trigger aria-expanded="false">
+                Discover more <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="flip-face flip-back">
+              <span class="flip-label">My Professional Side</span>
+
+              <div>
+                <h3>Growing as a Fashion Professional</h3>
+                <p>
+                  My name is Mahnoor Ali. I enjoy exploring how colours,
+                  fabrics, shapes and details come together. I am developing
+                  my knowledge step by step, with the goal of creating designs
+                  that reflect creativity, individuality and elegance.
+                </p>
+              </div>
+
+              <button class="flip-action" type="button" data-flip-trigger aria-expanded="true">
+                <span aria-hidden="true">↶</span> Back to first card
+              </button>
+            </div>
+
           </div>
-
-          <button type="button" aria-expanded="false">
-            <span class="card-kicker">01 / Professional</span>
-
-            <span>
-              <h3>My Creative Profile</h3>
-              <p>A growing interest in fashion, style and thoughtful design.</p>
-            </span>
-
-            <span class="card-hint">
-              <span aria-hidden="true">＋</span>
-              Tap to reveal the next card
-            </span>
-          </button>
-
         </article>
 
-        <!-- Academic Card -->
-        <article class="stack-card" data-stack-card>
+        <!-- Academic flip card -->
+        <article class="flip-card" data-flip-card>
+          <div class="flip-card-inner">
 
-          <div class="stack-back">
-            <strong>Second-Year Student</strong>
-            <p>
-              I am currently a second-year student,
-              building my knowledge and learning through new experiences.
-            </p>
+            <div class="flip-face flip-front">
+              <span class="flip-label">02 / Academic</span>
+
+              <div>
+                <h3>My Education</h3>
+                <p>Learning, exploring and building knowledge step by step.</p>
+              </div>
+
+              <button class="flip-action" type="button" data-flip-trigger aria-expanded="false">
+                Discover more <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="flip-face flip-back">
+              <span class="flip-label">My Academic Side</span>
+
+              <div>
+                <h3>Second-Year Student</h3>
+                <p>
+                  I am currently a second-year student, building my knowledge
+                  and learning through new experiences. I believe every lesson
+                  and project is a chance to grow with confidence.
+                </p>
+              </div>
+
+              <button class="flip-action" type="button" data-flip-trigger aria-expanded="true">
+                <span aria-hidden="true">↶</span> Back to first card
+              </button>
+            </div>
+
           </div>
-
-          <button type="button" aria-expanded="false">
-            <span class="card-kicker">02 / Academic</span>
-
-            <span>
-              <h3>My Education</h3>
-              <p>Learning, exploring and building knowledge step by step.</p>
-            </span>
-
-            <span class="card-hint">
-              <span aria-hidden="true">＋</span>
-              Tap to reveal the next card
-            </span>
-          </button>
-
         </article>
 
       </div>
@@ -614,31 +606,46 @@ footer {
         </p>
       </div>
 
-      <article class="stack-card" data-stack-card>
+      <article class="flip-card" data-flip-card>
+        <div class="flip-card-inner">
 
-        <div class="stack-back">
-          <strong>Explore My Creative Interests</strong>
-          <p>
-            Fashion Design: exploring clothing ideas, silhouettes and personal style.
-            Creative Ideas: finding inspiration in colours, culture, art and everyday life.
-            Continuous Learning: developing knowledge and creative abilities through practice.
-          </p>
+          <div class="flip-face flip-front">
+            <span class="flip-label">03 / My Skills</span>
+
+            <div>
+              <h3>Creative Skills &amp; Interests</h3>
+              <p>Fashion design, creative ideas and continuous learning.</p>
+            </div>
+
+            <button class="flip-action" type="button" data-flip-trigger aria-expanded="false">
+              Discover more <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <div class="flip-face flip-back">
+            <span class="flip-label">My Creative Interests</span>
+
+            <div>
+              <h3>What Inspires Me</h3>
+
+              <p>
+                <strong>Fashion Design:</strong> exploring clothing ideas,
+                silhouettes and personal style.
+                <br><br>
+                <strong>Creative Ideas:</strong> finding inspiration in colours,
+                culture, art and everyday life.
+                <br><br>
+                <strong>Continuous Learning:</strong> developing knowledge
+                and creative abilities through practice.
+              </p>
+            </div>
+
+            <button class="flip-action" type="button" data-flip-trigger aria-expanded="true">
+              <span aria-hidden="true">↶</span> Back to first card
+            </button>
+          </div>
+
         </div>
-
-        <button type="button" aria-expanded="false">
-          <span class="card-kicker">01 / My Skills</span>
-
-          <span>
-            <h3>Creative Skills & Interests</h3>
-            <p>Fashion design, creative ideas and continuous learning.</p>
-          </span>
-
-          <span class="card-hint">
-            <span aria-hidden="true">＋</span>
-            Tap to reveal the next card
-          </span>
-        </button>
-
       </article>
 
     </div>
@@ -698,21 +705,21 @@ footer {
 
 <!-- Interactive Card Script -->
 <script>
-document.querySelectorAll('[data-stack-card] button').forEach((button) => {
+document.querySelectorAll('[data-flip-card]').forEach((card) => {
 
-  button.addEventListener('click', () => {
+  const triggers = card.querySelectorAll('[data-flip-trigger]');
 
-    const card = button.closest('[data-stack-card]');
+  triggers.forEach((trigger) => {
 
-    const isOpen = card.classList.toggle('is-open');
+    trigger.addEventListener('click', () => {
 
-    button.setAttribute('aria-expanded', String(isOpen));
+      const isFlipped = card.classList.toggle('is-flipped');
 
-    const hint = button.querySelector('.card-hint');
+      card.querySelectorAll('[data-flip-trigger]').forEach((button) => {
+        button.setAttribute('aria-expanded', String(isFlipped));
+      });
 
-    hint.innerHTML = isOpen
-      ? '<span aria-hidden="true">−</span> Tap again to bring the first card forward'
-      : '<span aria-hidden="true">＋</span> Tap to reveal the card behind';
+    });
 
   });
 

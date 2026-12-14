@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMING ZONE | Ultimate Arena</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #080a12;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: #0d1020;
+  border-bottom: 1px solid #24283c;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: Orbitron;
+  font-size: 23px;
+  color: #b5ff00;
+  text-shadow: 0 0 15px #aaff00;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 14px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #b5ff00;
+}
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px 20px;
+  background:
+    linear-gradient(90deg,rgba(4,6,15,.9),rgba(4,6,15,.55)),
+    url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1800');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-content {
+  max-width: 850px;
+  animation: appear 1.2s ease;
+}
+
+.hero h1 {
+  font-family: Orbitron;
+  font-size: clamp(40px, 7vw, 85px);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: #b5ff00;
+  text-shadow: 0 0 25px #b5ff00;
+}
+
+.hero p {
+  color: #d0d0d0;
+  font-size: 17px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: #b5ff00;
+  color: #080a12;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 5px;
+  transition: .3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #b5ff00;
+}
+
+section {
+  padding: 85px 8%;
+}
+
+.section-title {
+  text-align: center;
+  font-family: Orbitron;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.section-title span {
+  color: #b5ff00;
+}
+
+.subtitle {
+  text-align: center;
+  color: #999;
+  margin-bottom: 45px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 25px;
+}
+
+.card {
+  background: linear-gradient(145deg,#171b2b,#0e1120);
+  border: 1px solid #292e43;
+  padding: 30px 22px;
+  border-radius: 15px;
+  transition: .4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  border-color: #b5ff00;
+  box-shadow: 0 0 25px #b5ff0025;
+}
+
+.card .icon {
+  font-size: 42px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  color: #b5ff00;
+  margin-bottom: 12px;
+  font-family: Orbitron;
+  font-size: 17px;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.games {
+  background: #0c0f1b;
+}
+
+.game-card {
+  padding: 0;
+}
+
+.game-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  transition: .5s;
+}
+
+.game-card:hover img {
+  transform: scale(1.08);
+}
+
+.game-info {
+  padding: 20px;
+}
+
+.game-info h3 {
+  color: white;
+}
+
+.game-info p {
+  margin: 10px 0;
+}
+
+.game-info button {
+  margin-top: 12px;
+}
+
+.leaderboard {
+  max-width: 750px;
+  margin: auto;
+  background: #15192a;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.player {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px;
+  border-bottom: 1px solid #30354a;
+}
+
+.player strong {
+  color: #b5ff00;
+}
+
+.tournament {
+  text-align: center;
+  background: linear-gradient(120deg,#171c30,#241345);
+  border: 1px solid #7551aa;
+  border-radius: 20px;
+  padding: 55px 20px;
+}
+
+.tournament h2 {
+  font-family: Orbitron;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.tournament p {
+  color: #ccc;
+  margin-bottom: 25px;
+}
+
+footer {
+  text-align: center;
+  background: #05070d;
+  padding: 30px 15px;
+  color: #999;
+}
+
+footer span {
+  color: #b5ff00;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+  nav a {
+    margin: 0 7px;
+    font-size: 12px;
+  }
+  section {
+    padding: 60px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚡ GAMING ZONE</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#games">Games</a>
+    <a href="#leaderboard">Players</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p>WELCOME TO THE ULTIMATE GAMING ARENA</p>
+    <h1>PLAY HARD.<br><span>WIN BIG.</span></h1>
+    <p>Enter the world of epic battles, legendary players and unlimited gaming adventures.</p>
+    <a href="#games" class="btn">EXPLORE GAMES →</a>
+  </div>
+</section>
+
+<section id="features">
+  <h2 class="section-title">OUR <span>FEATURES</span></h2>
+  <p class="subtitle">Everything a true gamer needs.</p>
+
+  <div class="features">
+    <div class="card">
+      <div class="icon">🎯</div>
+      <h3>ACTION GAMES</h3>
+      <p>Experience thrilling action, shooting missions and exciting adventures.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏆</div>
+      <h3>TOURNAMENTS</h3>
+      <p>Challenge other players, prove your skills and become a champion.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">👥</div>
+      <h3>MULTIPLAYER</h3>
+      <p>Connect with friends and enjoy unforgettable team battles.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>LEADERBOARD</h3>
+      <p>Track your scores, climb the rankings and become a top player.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎮</div>
+      <h3>GAME COLLECTION</h3>
+      <p>Discover exciting games across different genres and challenges.</p>
+    </div>
+  </div>
+</section>
+
+<section class="games" id="games">
+  <h2 class="section-title">POPULAR <span>GAMES</span></h2>
+  <p class="subtitle">Choose your next gaming adventure.</p>
+
+  <div class="features">
+    <div class="card game-card">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600" alt="Gaming arena">
+      <div class="game-info">
+        <h3>Battle Arena</h3>
+        <p>Action • Multiplayer</p>
+        <button class="btn" onclick="playGame('Battle Arena')">PLAY NOW</button>
+      </div>
+    </div>
+
+    <div class="card game-card">
+      <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600" alt="Gaming setup">
+      <div class="game-info">
+        <h3>Cyber World</h3>
+        <p>Adventure • Strategy</p>
+        <button class="btn" onclick="playGame('Cyber World')">PLAY NOW</button>
+      </div>
+    </div>
+
+    <div class="card game-card">
+      <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600" alt="Video game">
+      <div class="game-info">
+        <h3>Speed Legends</h3>
+        <p>Racing • Competition</p>
+        <button class="btn" onclick="playGame('Speed Legends')">PLAY NOW</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leaderboard">
+  <h2 class="section-title">TOP <span>PLAYERS</span></h2>
+  <p class="subtitle">The legends of our gaming arena.</p>
+
+  <div class="leaderboard">
+    <div class="player"><span>🥇 Shadow King</span><strong>9850 XP</strong></div>
+    <div class="player"><span>🥈 Dark Warrior</span><strong>8720 XP</strong></div>
+    <div class="player"><span>🥉 Night Hunter</span><strong>7640 XP</strong></div>
+    <div class="player"><span>⚡ Pro Gamer</span><strong>6500 XP</strong></div>
+  </div>
+</section>
+
+<section>
+  <div class="tournament">
+    <h2>READY FOR THE CHALLENGE?</h2>
+    <p>Enter the arena. Show your skills. Become a legend.</p>
+    <button class="btn" onclick="joinTournament()">JOIN THE ARENA</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>GAMING ZONE</span> | LEVEL UP YOUR GAME 🎮</p>
+  <p>Designed for Gaming Lovers</p>
+</footer>
+
+<script>
+function playGame(name) {
+  alert("Welcome to " + name + "! Game demo coming soon.");
+}
+
+function joinTournament() {
+  alert("Welcome to Gaming Zone! Tournament registration coming soon.");
+}
+</script>
+
+</body>
+</html>
